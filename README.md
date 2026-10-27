@@ -1,61 +1,64 @@
 # Anjitha Balachandran
 
-**Full Stack Engineer · Implementation and Forward Deployed Engineering**
+**Software Engineer, Forward Deployed** · Python · SQL · API integrations
+
 [LinkedIn](https://www.linkedin.com/in/anjitha-balachandran-673b62146/) · [Email](mailto:2011anjitha@gmail.com)
 
 ---
 
-## What I do
+## About
 
-I build software for enterprise customers and work directly with the people who use it.
+I'm a software engineer who works best close to the people using what I build.
 
-I spent 5+ years at Xerox as a full stack developer on C#, ASP.NET, and SQL Server. On the division's highest-revenue client account (50,000+ active users), I was the sole technical point of contact. I ran discovery with client stakeholders, wrote PRDs, handled production incidents, and led a team of 3 engineers. I also cut deployment-related incidents by about 80%, from 1 to 2 a week down to 1 to 2 a month.
+I spent five and a half years at Xerox building and supporting enterprise software. For my last two and a half years there, I owned the division's largest account, a platform with more than 50,000 users. I ran the client conversations, wrote the requirements, led a team of three engineers, and handled production issues when they came up.
 
-I finished an MS in Management Information Systems at the University at Buffalo in 2026. Since then I have been building AI applications with LLM tool calling and live data.
-
----
-
-## Featured Project
-
-### WanderMind: AI travel planner with live web grounding
-[View Repo](https://github.com/Anjitha-B/WanderMind)
-
-WanderMind turns a destination, dates, and interests into a day-by-day itinerary. LLMs tend to plan around restaurants that have closed or events that have moved, so I gave the model a search tool. Gemini calls Tavily during generation to check opening hours, venue status, and local events for the actual travel dates.
-
-- Agentic tool calling: the model decides what to look up and how many searches it needs
-- If search fails, generation keeps going with the model's own knowledge
-- Output is parsed and validated against a Pydantic schema before it reaches the client
-- Users can save, edit, and delete trips, stored as JSONB in Supabase Postgres with RLS policies
-
-| Layer | Stack |
-|---|---|
-| AI | Google Gemini (function calling), Tavily search API |
-| Backend | Python, FastAPI, Pydantic |
-| Frontend | Next.js, React, Tailwind CSS |
-| Auth and DB | Supabase Auth, Postgres, Row Level Security |
+After Xerox, I finished an MS in Management Information Systems at the University at Buffalo. Since then I've been building in Python, mostly LLM applications that call external tools and work with live data.
 
 ---
 
-## Technical Stack
+## Work I'm proud of
 
-**Backend and APIs:** C# · ASP.NET · Python · FastAPI · REST APIs · OAuth · Webhooks
-**Frontend:** React · Next.js · JavaScript · HTML5 · CSS
-**AI and LLM:** Gemini API · Claude API · Tool calling · Tavily · Prompt engineering
-**Databases:** SQL Server (T-SQL, stored procedures, query tuning) · MySQL · PostgreSQL · Supabase
-**Cloud and DevOps:** Azure · Azure DevOps · CI/CD · Git
+- **Fewer bad deploys.** Cut deployment-related incidents on our largest account from one or two a week to one or two a month.
+- **Products without custom builds.** Co-built a configuration-driven product page that serves an entire product category. Launching a new product went from about 40 hours of custom development to a database script and a template.
+- **Prototype over paperwork.** When a client requirement stalled, I built a working prototype in 2 days and demoed it live. The stuck decision got made in one call.
+- **The data layer.** Wrote and tuned the T-SQL behind a 50,000+ user platform: stored procedures, CTEs, views, window functions, and query optimization.
 
 ---
 
-## Education and Certifications
+## Featured project
+
+### [WanderMind](https://github.com/Anjitha-B/WanderMind): AI travel planner that checks its own facts
+
+WanderMind turns a destination, dates, and interests into a day-by-day itinerary. LLMs like to recommend restaurants that have closed and events that already happened, so I gave the model a search tool. During generation, Gemini calls Tavily to check opening hours, venue status, and local events for the actual travel dates.
+
+- The model decides what to look up and how many searches it needs
+- If search fails, generation continues on the model's own knowledge instead of erroring out
+- Every response is validated against a Pydantic schema before it reaches the client or the database
+- Users can save, edit, and delete trips, stored as JSONB in Supabase Postgres with row level security
+
+**Built with:** Python, FastAPI, Pydantic, Gemini function calling, Tavily, Next.js, Supabase (Postgres, Auth, RLS)
+
+---
+
+## What I work with
+
+**Languages:** Python, SQL (T-SQL, PostgreSQL)
+**Backend and APIs:** FastAPI, Pydantic, REST APIs
+**AI:** Gemini function calling, tool use, structured output validation
+**Databases:** SQL Server, PostgreSQL, Supabase
+**Also used:** C# and ASP.NET (Xerox), Next.js (WanderMind), Git, Azure DevOps
+
+---
+
+## Education
 
 - MS, Management Information Systems, University at Buffalo (2026)
 - Building with the Claude API, Anthropic
-- Google Project Management Professional Certificate
 
 ---
 
 ## Currently
 
-Looking for **Forward Deployed Engineer**, **Implementation Engineer**, and **Technical Consultant** roles at companies bringing AI products to enterprise customers. Open to relocating anywhere in the US.
+Looking for forward deployed and software engineering roles where I write code and work directly with customers. Open to relocating anywhere in the US.
 
-The best way to reach me is [2011anjitha@gmail.com](mailto:2011anjitha@gmail.com).
+Best way to reach me: 2011anjitha@gmail.com
