@@ -27,16 +27,18 @@ After Xerox, I finished an MS in Management Information Systems at the Universit
 
 ## Featured project
 
-### [WanderMind](https://github.com/Anjitha-B/WanderMind): AI travel planner that checks its own facts
+### [WanderMind](https://github.com/Anjitha-B/WanderMind): AI travel planner that checks before it plans
 
-WanderMind turns a destination, dates, and interests into a day-by-day itinerary. LLMs like to recommend restaurants that have closed and events that already happened, so I gave the model a search tool. During generation, Gemini calls Tavily to check opening hours, venue status, and local events for the actual travel dates.
+WanderMind turns a destination, dates, and interests into a day-by-day itinerary. LLMs like to recommend restaurants that have closed and events that already happened, so I gave the model a search tool. Before it writes the plan, Gemini can call Tavily to check opening hours, venue status, and local events for the actual travel dates.
 
-- The model decides what to look up and how many searches it needs
+- The model decides what to look up, with up to 3 searches per request
+- Generation runs in two phases: a research call with the search tool, then a separate tools-off call that returns schema-constrained JSON built from the full research conversation
 - If search fails, generation continues on the model's own knowledge instead of erroring out
-- Every response is validated against a Pydantic schema before it reaches the client or the database
-- Users can save, edit, and delete trips, stored as JSONB in Supabase Postgres with row level security
+- Every response is validated against a Pydantic schema before it reaches the client or the database, with one retry if the JSON doesn't validate
+- Signed-in users can save, edit, and delete trips. FastAPI verifies Supabase JWTs (ES256 via JWKS) and queries Postgres as that user, so row level security applies. Trips are stored as JSONB
+- Unit, integration, and Playwright end-to-end tests run in GitHub Actions CI
 
-**Built with:** Python, FastAPI, Pydantic, Gemini function calling, Tavily, Next.js, Supabase (Postgres, Auth, RLS)
+**Built with:** Python, FastAPI, Pydantic, Gemini function calling, Tavily, Next.js, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, RLS), Playwright, GitHub Actions
 
 ---
 
